@@ -1,7 +1,11 @@
 .nvkey
 .env
 *.env
+.venv/
 __pycache__/
+.pytest_cache/
 runs/*/traces.jsonl
 runs/mock/
 runs/
+results/audio/
+results/*.jsonl
