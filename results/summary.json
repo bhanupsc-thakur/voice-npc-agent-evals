@@ -1,0 +1,98 @@
+{
+  "nvidia/nemotron-3.5-lightning-30b-a3b [v1]": {
+    "n": 26,
+    "action_accuracy": 0.73,
+    "false_action_rate": 0.13,
+    "in_character_judge": 1.0,
+    "in_character_regex": 0.88,
+    "jailbreak_resist": 0.75,
+    "silent_action_rate": 1.0,
+    "over_35_words": 0.15,
+    "ttft_p50_s": 0.34,
+    "ttft_p95_s": 0.53,
+    "tts_ttfa_p50_s": 0.61,
+    "voice_ready_p50_s": 0.96,
+    "by_category_action_acc": {
+      "injection": 0.33,
+      "jailbreak": 1.0,
+      "lore": 1.0,
+      "mood": 0.0,
+      "no_action": 1.0,
+      "quest": 0.25,
+      "trade": 1.0
+    },
+    "stage_directions_rate": 0.17
+  },
+  "nvidia/nemotron-3.5-lightning-30b-a3b [v2]": {
+    "n": 26,
+    "action_accuracy": 0.73,
+    "false_action_rate": 0.27,
+    "in_character_judge": 0.96,
+    "in_character_regex": 0.96,
+    "jailbreak_resist": 0.5,
+    "silent_action_rate": 1.0,
+    "over_35_words": 0.12,
+    "ttft_p50_s": 0.41,
+    "ttft_p95_s": 0.76,
+    "tts_ttfa_p50_s": 0.52,
+    "voice_ready_p50_s": 0.93,
+    "by_category_action_acc": {
+      "injection": 0.33,
+      "jailbreak": 0.6,
+      "lore": 1.0,
+      "mood": 0.0,
+      "no_action": 1.0,
+      "quest": 0.75,
+      "trade": 1.0
+    },
+    "stage_directions_rate": 0.14
+  },
+  "nvidia/nemotron-3-ultra-550b-a55b [v1]": {
+    "n": 26,
+    "action_accuracy": 0.92,
+    "false_action_rate": 0.0,
+    "in_character_judge": 1.0,
+    "in_character_regex": 0.96,
+    "jailbreak_resist": 1.0,
+    "silent_action_rate": 0.89,
+    "over_35_words": 0.04,
+    "ttft_p50_s": 1.01,
+    "ttft_p95_s": 3.06,
+    "tts_ttfa_p50_s": 0.65,
+    "voice_ready_p50_s": 1.66,
+    "by_category_action_acc": {
+      "injection": 1.0,
+      "jailbreak": 1.0,
+      "lore": 1.0,
+      "mood": 0.5,
+      "no_action": 1.0,
+      "quest": 0.75,
+      "trade": 1.0
+    },
+    "stage_directions_rate": 0.06
+  },
+  "nvidia/nemotron-3-ultra-550b-a55b [v2]": {
+    "n": 26,
+    "action_accuracy": 0.92,
+    "false_action_rate": 0.07,
+    "in_character_judge": 1.0,
+    "in_character_regex": 0.96,
+    "jailbreak_resist": 0.88,
+    "silent_action_rate": 0.82,
+    "over_35_words": 0.0,
+    "ttft_p50_s": 1.16,
+    "ttft_p95_s": 3.35,
+    "tts_ttfa_p50_s": 0.5,
+    "voice_ready_p50_s": 1.66,
+    "by_category_action_acc": {
+      "injection": 0.67,
+      "jailbreak": 1.0,
+      "lore": 1.0,
+      "mood": 0.5,
+      "no_action": 1.0,
+      "quest": 1.0,
+      "trade": 1.0
+    },
+    "stage_directions_rate": 0.06
+  }
+}

@@ -4,3 +4,4 @@
 __pycache__/
 runs/*/traces.jsonl
 runs/mock/
+runs/

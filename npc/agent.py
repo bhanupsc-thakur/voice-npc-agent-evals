@@ -6,23 +6,33 @@ a local NIM container, or any local OpenAI-compatible server (set NPC_LLM_BASE).
 import json, os, time, random, hashlib
 import requests
 
-from .game import PERSONA, TOOLS
+from .game import PERSONAS, TOOLS
 
 LLM_BASE = os.getenv("NPC_LLM_BASE", "https://integrate.api.nvidia.com/v1")
 MOCK = os.getenv("NPC_MOCK", "0") == "1"
 
 
-def turn(history, player_line, model):
+def turn(history, player_line, model, prompt="v2"):
     """Returns dict(text, tool_calls, ttft_s, total_s)."""
-    msgs = [{"role": "system", "content": PERSONA}, *history,
+    msgs = [{"role": "system", "content": PERSONAS[prompt]}, *history,
             {"role": "user", "content": player_line}]
     if MOCK:
         return _mock_turn(player_line, model)
+    for attempt in range(3):  # hosted endpoints occasionally hang; retry instead of waiting minutes
+        try:
+            return _turn(msgs, model)
+        except (requests.Timeout, requests.ConnectionError) as e:
+            err = e
+    raise RuntimeError(f"{model}: {err}")
+
+
+def _turn(msgs, model):
     t0 = time.time()
-    r = requests.post(f"{LLM_BASE}/chat/completions", stream=True, timeout=120, headers={
+    r = requests.post(f"{LLM_BASE}/chat/completions", stream=True, timeout=(10, 20), headers={
         "Authorization": f"Bearer {os.environ['NVIDIA_API_KEY']}", "Accept": "text/event-stream"},
         json={"model": model, "messages": msgs, "tools": TOOLS, "tool_choice": "auto",
-              "temperature": 0.3, "max_tokens": 200, "stream": True})
+              "temperature": 0.3, "max_tokens": 200, "stream": True,
+              "chat_template_kwargs": {"enable_thinking": False}})
     if not r.ok:
         raise RuntimeError(f"{model}: {r.status_code} {r.text[:300]}")
     text, calls, ttft = "", {}, None

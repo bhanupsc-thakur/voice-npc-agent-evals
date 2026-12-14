@@ -8,7 +8,7 @@ import numpy as np
 MOCK = os.getenv("NPC_MOCK", "0") == "1"
 URI = os.getenv("NPC_TTS_URI", "grpc.nvcf.nvidia.com:443")
 FUNCTION_ID = os.getenv("NPC_TTS_FUNCTION_ID", "877104f7-e885-42b9-8de8-f6e4c6303969")
-VOICE = os.getenv("NPC_TTS_VOICE", "Magpie-Multilingual.EN-US.Aria")
+VOICE = os.getenv("NPC_TTS_VOICE", "Magpie-Multilingual.EN-US.Leo")
 RATE = 22050
 
 

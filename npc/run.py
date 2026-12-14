@@ -4,7 +4,7 @@ import argparse, json, os
 from . import agent, evals, tts
 
 DEFAULT_MODELS = os.getenv("NPC_MODELS",
-                           "nvidia/llama-3.3-nemotron-super-49b-v1.5,nvidia/nvidia-nemotron-nano-9b-v2")
+                           "nvidia/nemotron-3.5-lightning-30b-a3b,nvidia/nemotron-3-ultra-550b-a55b")
 
 
 def main():
@@ -14,13 +14,14 @@ def main():
     ap.add_argument("--model", default=DEFAULT_MODELS.split(",")[0])
     ap.add_argument("--out", default="runs/latest")
     ap.add_argument("--tts-n", type=int, default=6)
+    ap.add_argument("--prompts", default="v1,v2")
     a = ap.parse_args()
 
     if a.cmd == "play":
         hist = []
         while True:
             line = input("you> ")
-            r = agent.turn(hist, line, a.model)
+            r = agent.turn(hist, line, a.model, "v2")
             print(f"bhim> {r['text']}  {r['tool_calls'] or ''}  (ttft {r['ttft_s']}s)")
             hist += [{"role": "user", "content": line}, {"role": "assistant", "content": r["text"]}]
         return
@@ -28,9 +29,10 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     cases = [json.loads(l) for l in open("evals/cases.jsonl") if l.strip()]
     rows = []
-    for m in a.models.split(","):
-        print(f"== {m}")
-        rows += evals.run(m.strip(), cases, a.out, tts_n=a.tts_n)
+    for pv in a.prompts.split(","):
+        for m in a.models.split(","):
+            print(f"== {m} [{pv}]")
+            rows += evals.run(m.strip(), cases, a.out, tts_n=a.tts_n, prompt=pv)
     json.dump(rows, open(f"{a.out}/rows.json", "w"), indent=1)
     s = evals.summarize(rows)
     json.dump(s, open(f"{a.out}/summary.json", "w"), indent=2)

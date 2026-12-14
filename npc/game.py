@@ -29,4 +29,11 @@ TOOLS = [
             "required": ["mood"]}}},
 ]
 
+# v2 adds one rule after the v1 eval showed silent actions (a tool call with no
+# spoken line), which leave a voiced character standing mute.
+PERSONA_V2 = PERSONA + """
+Always say a short line out loud, even when you also call a tool."""
+
+PERSONAS = {"v1": PERSONA, "v2": PERSONA_V2}
+
 PRICES = {"sword": 40, "shield": 25, "repair": 5}
